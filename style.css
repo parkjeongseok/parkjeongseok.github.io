@@ -1,0 +1,475 @@
+/* 기본 설정 및 초기화 */
+:root {
+    /* CSS 변수: 색상 등을 변수로 관리하여 유지보수를 쉽게 합니다. */
+    --primary-color: #3498db;
+    --secondary-color: #2c3e50;
+    --text-color: #333;
+    --bg-color: #f4f4f4;
+    --white: #ffffff;
+}
+
+* {
+    /* 모든 요소의 여백을 제거하고 박스 크기 계산 방식을 border-box로 설정합니다. */
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Noto Sans KR', sans-serif;
+    /* 폰트 설정 */
+    line-height: 1.6;
+    /* 줄 간격 설정 */
+    color: var(--text-color);
+    /* 기본 글자색 설정 */
+}
+
+a {
+    text-decoration: none;
+    /* 링크의 밑줄 제거 */
+    color: inherit;
+    /* 부모 요소의 색상 상속 */
+}
+
+ul {
+    list-style: none;
+    /* 리스트의 불릿 기호 제거 */
+}
+
+/* 헤더 & 네비게이션 */
+.header {
+    background-color: var(--white);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    /* 하단 그림자 효과 */
+    position: fixed;
+    /* 스크롤해도 상단에 고정 */
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+    /* 다른 요소보다 위에 표시 */
+}
+
+.navbar {
+    display: flex;
+    /* Flexbox 레이아웃 사용 */
+    justify-content: space-between;
+    /* 양 끝으로 정렬 */
+    align-items: center;
+    /* 수직 중앙 정렬 */
+    padding: 1rem 2rem;
+    max-width: 1200px;
+    /* 최대 너비 제한 */
+    margin: 0 auto;
+    /* 중앙 정렬 */
+}
+
+.nav-logo {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--primary-color);
+}
+
+.nav-menu {
+    display: flex;
+    gap: 2rem;
+    /* 메뉴 아이템 간 간격 */
+}
+
+.nav-link:hover {
+    color: var(--primary-color);
+    /* 마우스 오버 시 색상 변경 */
+    transition: 0.3s;
+    /* 부드러운 전환 효과 */
+}
+
+/* 햄버거 메뉴 (모바일용) - 기본적으로는 숨김 */
+.hamburger {
+    display: none;
+    cursor: pointer;
+}
+
+.bar {
+    display: block;
+    width: 25px;
+    height: 3px;
+    margin: 5px auto;
+    background-color: var(--text-color);
+    transition: all 0.3s ease-in-out;
+    /* 애니메이션 효과 */
+}
+
+/* Hero 섹션 */
+.hero {
+    height: 100vh;
+    /* 화면 전체 높이 사용 */
+    /* 배경을 모던한 그라데이션으로 변경 */
+    background: linear-gradient(135deg, var(--secondary-color), var(--primary-color));
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: var(--white);
+    padding-top: 60px;
+    /* 고정 헤더 높이만큼 여백 추가 */
+}
+
+/* Hero 콘텐츠 등장 애니메이션 */
+.hero-content {
+    animation: fadeInUp 1s ease-out;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.hero-subtitle {
+    font-size: 1.2rem;
+    font-weight: bold;
+    opacity: 0.8;
+    margin-bottom: 10px;
+    letter-spacing: 2px;
+}
+
+.hero h1 {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    line-height: 1.2;
+}
+
+/* Hero H1 내부의 span (이름 강조) */
+.hero h1 span {
+    color: #ffdd57; /* 밝은 노란색으로 강조 */
+}
+
+/* 타이핑 커서 효과 */
+.cursor {
+    display: inline-block;
+    width: 3px;
+    background-color: var(--white);
+    animation: blink 1s infinite;
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+}
+
+/* Features 섹션 */
+.features {
+    padding: 4rem 2rem;
+    text-align: center;
+}
+
+.features h2 {
+    margin-bottom: 2rem;
+    font-size: 2rem;
+    color: var(--secondary-color);
+}
+
+/* 제목 아래 밑줄 장식 */
+.features h2::after {
+    content: '';
+    display: block;
+    width: 50px;
+    height: 3px;
+    background-color: var(--primary-color);
+    margin: 15px auto 0;
+}
+
+/* 섹션별 배경색 구분 (홀수/짝수 효과) */
+#skills, #contact {
+    background-color: var(--bg-color);
+}
+
+.features-grid {
+    display: grid;
+    /* Grid 레이아웃 사용 */
+    /* 화면 크기에 따라 열 개수 자동 조절 (반응형) */
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.feature-card {
+    background: var(--white);
+    padding: 2rem;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s;
+}
+
+.feature-card:hover {
+    transform: translateY(-5px);
+    /* 호버 시 살짝 위로 떠오르는 효과 */
+}
+
+/* 연락처 카드 인터랙션 스타일 */
+#email-card, #phone-card {
+    cursor: pointer;
+}
+
+/* 푸터 */
+footer {
+    background-color: var(--secondary-color);
+    color: var(--white);
+    text-align: center;
+    padding: 1.5rem;
+}
+
+/* 푸터 소셜 링크 */
+.social-links {
+    margin-top: 1rem;
+}
+
+.social-links a {
+    color: var(--white);
+    font-size: 1.5rem;
+    margin: 0 10px;
+    transition: color 0.3s;
+}
+
+.social-links a:hover {
+    color: var(--primary-color);
+}
+
+/* 경력(Timeline) 스타일 추가 */
+.timeline-container {
+    max-width: 800px;
+    margin: 0 auto;
+    text-align: left;
+    position: relative;
+}
+
+/* 타임라인 수직선 */
+.timeline-container::after {
+    content: '';
+    position: absolute;
+    width: 2px;
+    background-color: var(--primary-color);
+    top: 0;
+    bottom: 0;
+    left: 20px;
+    margin-left: -1px;
+}
+
+.timeline-item {
+    background: var(--bg-color);
+    padding: 2rem;
+    border-radius: 10px;
+    margin-bottom: 2rem;
+    position: relative;
+    margin-left: 46px; /* 수직선과의 간격 확보 */
+    border-left: none; /* 기존 테두리 제거 */
+}
+
+/* 타임라인 점(Dot) */
+.timeline-item::after {
+    content: '';
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    left: -38px; /* 50px(마진) - 20px(선위치) - 8px(반지름) */
+    background-color: var(--white);
+    border: 4px solid var(--primary-color);
+    top: 30px;
+    border-radius: 50%;
+    z-index: 1;
+}
+
+.timeline-item h3 {
+    margin-bottom: 0.5rem;
+}
+
+.timeline-item .date {
+    display: block;
+    color: #666;
+    font-size: 0.9rem;
+    margin-bottom: 1rem;
+    font-weight: bold;
+}
+
+/* 소개(About) 섹션 스타일 */
+.about-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 3rem;
+    max-width: 800px;
+    margin: 0 auto;
+    text-align: left;
+}
+
+.about-image img {
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    object-fit: cover;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.about-text {
+    flex: 1;
+    font-size: 1.1rem;
+    color: #555;
+    line-height: 1.8;
+}
+
+/* Top 버튼 스타일 */
+#scrollTopBtn {
+    display: none; /* 기본적으로 숨김 */
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    z-index: 99;
+    font-size: 1rem;
+    border: none;
+    outline: none;
+    background-color: var(--primary-color);
+    color: var(--white);
+    cursor: pointer;
+    padding: 15px;
+    border-radius: 50%;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+    transition: background-color 0.3s, transform 0.3s;
+}
+
+#scrollTopBtn:hover {
+    background-color: var(--secondary-color);
+    transform: translateY(-3px);
+}
+
+/* 반응형 미디어 쿼리 (모바일: 768px 이하) */
+@media (max-width: 768px) {
+    .hamburger {
+        display: block;
+        /* 모바일에서는 햄버거 메뉴 표시 */
+        position: relative;
+        /* z-index 적용을 위해 포지션 설정 */
+        z-index: 1100;
+        /* 슬라이드 메뉴보다 위에 표시되도록 설정 (닫기 버튼 역할) */
+    }
+
+    /* 햄버거 메뉴가 활성화되었을 때 X 모양으로 변형 */
+    .hamburger.active .bar:nth-child(2) {
+        opacity: 0;
+    }
+
+    .hamburger.active .bar:nth-child(1) {
+        transform: translateY(8px) rotate(45deg);
+    }
+
+    .hamburger.active .bar:nth-child(3) {
+        transform: translateY(-8px) rotate(-45deg);
+    }
+
+    /* 모바일 네비게이션 메뉴 스타일 */
+    .nav-menu {
+        position: fixed;
+        left: auto;
+        /* 기존 left 속성 초기화 */
+        right: -100%;
+        /* 화면 오른쪽 밖으로 숨김 */
+        top: 0;
+        /* 화면 최상단부터 시작 */
+        gap: 0;
+        flex-direction: column;
+        /* 세로 정렬 */
+        justify-content: center;
+        /* 메뉴 아이템 수직 중앙 정렬 */
+        background-color: var(--white);
+        width: 50%;
+        /* 화면의 70% 너비만 차지 (사이드 드로어 형태) */
+        height: 100vh;
+        /* 화면 전체 높이 사용 */
+        text-align: center;
+        transition: 0.4s ease;
+        /* 부드러운 슬라이드 효과 */
+        box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
+        /* 왼쪽 그림자 추가 */
+        z-index: 1050;
+        /* 헤더보다 위에 표시 */
+    }
+
+    .nav-item {
+        margin: 16px 0;
+    }
+
+    /* 모바일 메뉴 폰트 크기 확대 */
+    .nav-link {
+        font-size: 1.2rem;
+    }
+
+    /* 메뉴 활성화 시 화면 안으로 이동 */
+    .nav-menu.active {
+        right: 0;
+        /* 오른쪽에서 스르륵 나옴 */
+    }
+
+    /* 소개 섹션 모바일 대응 */
+    .about-container {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .hero h1 {
+        font-size: 2rem;
+        /* 모바일에서 폰트 크기 축소 */
+    }
+
+    /* 모바일 메뉴 배경 (Backdrop) 스타일 */
+    .menu-backdrop {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.5); /* 반투명 검은색 배경 */
+        z-index: 990; /* 헤더(1000)보다 아래에 위치하도록 수정 */
+        display: none; /* 기본 숨김 */
+    }
+
+    .menu-backdrop.active {
+        display: block;
+    }
+}
+
+/* 토스트 메시지 스타일 */
+#toast {
+    visibility: hidden;
+    min-width: 250px;
+    background-color: #333;
+    color: #fff;
+    text-align: center;
+    display: flex; /* 아이콘과 텍스트 정렬을 위해 Flexbox 사용 */
+    align-items: center;
+    justify-content: center;
+    gap: 10px; /* 아이콘과 텍스트 사이 간격 */
+    border-radius: 50px;
+    padding: 16px;
+    position: fixed;
+    z-index: 2000;
+    left: 50%;
+    bottom: 30px;
+    transform: translateX(-50%);
+    font-size: 1rem;
+    opacity: 0;
+    transition: opacity 0.3s, bottom 0.3s;
+}
+
+#toast.show {
+    visibility: visible;
+    opacity: 1;
+    bottom: 50px; /* 살짝 위로 떠오르는 효과 */
+}
+
+#toast i {
+    color: #2ecc71; /* 성공을 의미하는 녹색 */
+}
